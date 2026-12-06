@@ -1,85 +1,115 @@
----
-CS602 Final Project: A Shopping Cart Application
----
-## Boilerplate Code
-> npm install express\
-> npm install mongodb\
-> npm install mongoose
+# Lavanova – MERN Stack E-Commerce Website
 
-```js
-const express = require("express");
-const mongoose = require("mongoose");
-const app = express();
+Lavanova is a full-stack e-commerce web application that allows users to browse products, manage their shopping cart, save favourite products to a wishlist, and place orders.
 
-mongoose
-  .connect("mongodb://127.0.0.1:27017/mydb", { useNewUrlParser: true })
-  .then(() => console.log("MongoDB Connected"))
-  .catch((err) => console.log(err));
+## Features
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server is listening on port ${PORT}`);
-});
+- Browse available products
+- Search for products
+- View product details
+- Add products to the shopping cart
+- Increase or decrease product quantities
+- Add and remove products from the wishlist
+- Wishlist data saved in browser local storage
+- User authentication
+- Place orders through the application
+- Responsive navigation and user-friendly interface
+
+## Technologies Used
+
+**Frontend**
+- React.js
+- JavaScript
+- HTML
+- CSS
+
+**Backend**
+- Node.js
+- Express.js
+
+**Database**
+- MongoDB
+- Mongoose
+
+## Project Structure
+
+```text
+Lavanova/
+├── backend/
+│   ├── models/
+│   ├── routes/
+│   └── app.js
+├── frontend/
+│   ├── public/
+│   └── src/
+├── .gitignore
+└── README.md
 ```
 
-## Start the App
+## Installation and Setup
 
-1. **Please run `npm install` to install all the dependencies first**
-2. **Please go to the folder backend, and run `npm start` to start the server**
-3. **Please go to the folder frontend, and run `npm start` to start the server**
+### 1. Clone the repository
 
-- Note: You may no longer need a separate server to run frontend `npm start` in order to start the client, since it is now both run concurrently.
-
-## Running Concurrently
-
-> npm install --save concurrently
-- added the following script in `package.json` of the backend file:
-
-```json
-"scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon app.js ",
-    "client": "cd .. && cd frontend && npm start ",
-    "start": "concurrently \"npm run dev\" \"npm run client\""
-},
-```
-```json
- "dependencies": {
-     "concurrently": "^7.0.0",
- }
- ```
- 
-- added the following script in `package.json` of the frontend folder:
-```json
-{
-  "proxy": "http://localhost:3001",
-}
+```bash
+git clone https://github.com/lavanya-8571/Lavanova.git
+cd Lavanova
 ```
 
-## If Error Occurs
-- Node / Express: EADDRINUSE, Address already in use - Kill server
-1. > sudo lsof -i :3001
-2. > kill -9 {PID}
-3. > change PID value accordingly
- 
-## Secret Token
+### 2. Install backend dependencies
 
-ACCESS_TOKEN_SECRET => `require("crypto").randomBytes(64).toString("hex")`
+```bash
+cd backend
+npm install
+```
 
-## Version Control
+### 3. Configure environment variables
 
-https://github.com/hanwenzhang123/bu-cs602-final-project
+Create a `.env` file inside the `backend` folder and configure your MongoDB connection string:
 
-## CS602 Sample Project
+```env
+MONGO_URI=your_mongodb_connection_string
+```
 
-Consider a shopping cart application for a merchant’s website. The merchant has a list of products that they sell. Each product has a unique id, name, description, price, and quantity in stock. The application should be able to show the list of all products, search for the products by name/description.
+Do not upload your actual database credentials or secret keys to GitHub.
 
-The customer interface should allow the ordering of the products. The customer selects from the list of products and specifies the quantity of each they like to order.
+### 4. Start the backend
 
-You can skip the customer registration part and assume that each customer has already created their customer id. When the order is submitted, the available quantities should be updated. The customer should not be allowed to back order any product.
+```bash
+npm run dev
+```
 
-The customer interface should have the capability to show the list of all their orders.
+### 5. Install frontend dependencies
 
-The admin interface should have the capability to add/update a product, and delete a product. The admin interface should have the capability to show the list of all customers, and when a customer is selected, show the list of that particular customer’s orders. The admin should be allowed to delete or update the existing orders of a selected customer.
+Open a new terminal:
 
-The application should support the REST APIs (XML & JSON) for the list of products, products matching the specified name, and products within the specified price range.
+```bash
+cd frontend
+npm install
+```
+
+### 6. Start the frontend
+
+```bash
+npm start
+```
+
+The application should open at:
+
+http://localhost:3000
+
+## Future Enhancements
+
+- Online payment integration
+- Admin dashboard
+- Product reviews and ratings
+- Order tracking
+- Improved mobile responsiveness
+
+## Project Attribution
+
+This project is based on an existing open-source e-commerce starter repository:
+
+Original repository: https://github.com/hanwenzhang123/e-commerce-shopping-cart
+
+The application has been customized with additional UI improvements and wishlist functionality.
+
